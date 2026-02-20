@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Simple Banking UI</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #eef2f7;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .wallet {
+      background: white;
+      padding: 25px;
+      width: 320px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px gray;
+      text-align: center;
+    }
+
+    h2 {
+      margin-bottom: 10px;
+    }
+
+    .balance {
+      font-size: 22px;
+      margin: 15px 0;
+      color: green;
+    }
+
+    input {
+      width: 90%;
+      padding: 8px;
+      margin: 10px 0;
+      font-size: 16px;
+    }
+
+    .buttons button {
+      padding: 8px 15px;
+      margin: 5px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .deposit {
+      background: green;
+      color: white;
+    }
+
+    .withdraw {
+      background: red;
+      color: white;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      max-height: 150px;
+      overflow-y: auto;
+      text-align: left;
+    }
+
+    li {
+      background: #f1f1f1;
+      margin: 5px;
+      padding: 5px;
+      border-radius: 5px;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="wallet">
+    <h2>💳 Simple Banking UI</h2>
+
+    <div class="balance">
+      Balance: ₹<span id="balance">0</span>
+    </div>
+
+    <input type="number" id="amount" placeholder="Enter amount">
+
+    <div class="buttons">
+      <button class="deposit" onclick="deposit()">Deposit</button>
+      <button class="withdraw" onclick="withdraw()">Withdraw</button>
+    </div>
+
+    <h3>Transaction History</h3>
+    <ul id="history"></ul>
+  </div>
+
+  <script>
+    let balance = 0;
+
+    function deposit() {
+      let amount = Number(document.getElementById("amount").value);
+
+      if (amount <= 0) {
+        alert("Please enter a valid amount!");
+        return;
+      }
+
+      balance += amount;
+      updateUI("Deposited ₹" + amount);
+    }
+
+    function withdraw() {
+      let amount = Number(document.getElementById("amount").value);
+
+      if (amount <= 0) {
+        alert("Please enter a valid amount!");
+        return;
+      }
+
+      if (amount > balance) {
+        alert("Insufficient Balance!");
+        return;
+      }
+
+      balance -= amount;
+      updateUI("Withdrew ₹" + amount);
+    }
+
+    function updateUI(message) {
+      document.getElementById("balance").innerText = balance;
+
+      let history = document.getElementById("history");
+      let li = document.createElement("li");
+      li.innerText = message;
+      history.prepend(li);
+
+      document.getElementById("amount").value = "";
+    }
+  </script>
+
+</body>
+</html>
